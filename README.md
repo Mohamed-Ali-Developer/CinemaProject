@@ -1,448 +1,194 @@
-# Cinema Management System
+# FILMAX – Cinema Management System
 
-## Project Overview
+A cinema management system built with **Laravel 13**, providing an admin dashboard and a RESTful API for managing cinema operations and user interactions.
 
-Cinema Management System is a Laravel-based application that provides a complete cinema management solution through two separate interfaces:
+FILMAX allows administrators to manage movies, cinema halls, showtimes, and bookings, while users can browse movies, reserve seats, manage their watchlists, and interact with an AI-powered movie assistant.
 
-- Admin Dashboard built with Blade Templates.
-- RESTful API for end users and mobile applications.
+## Features
 
-The system allows administrators to manage movies, halls, showtimes, and bookings, while users can browse movies, create bookings, manage their watch list, and receive AI-powered recommendations.
+### Admin Dashboard
+- Dashboard with key cinema statistics and revenue insights.
+- Movie management (Create, Read, Update, Delete).
+- Cinema hall management.
+- Showtime scheduling and management.
+- Booking management, search, and cancellation.
 
----
+### User Features
+- Browse currently showing and upcoming movies.
+- View movie details and available showtimes.
+- Select seats and create bookings.
+- Confirm or cancel bookings.
+- Manage personal watchlists.
+- Get AI-powered movie recommendations.
+- Chat with an AI movie assistant.
 
-## Backend Architecture
+### Authentication & Authorization
+- Session-based authentication for the admin dashboard.
+- Laravel Sanctum token authentication for API users.
+- Role-based access control for Admin and User roles.
+- Middleware-based route protection.
 
-### MVC Architecture
+### AI Integration
+- Integrated with Google Gemini API.
+- Personalized movie recommendations.
+- Movie-related conversational assistant.
+- Dedicated service layer for handling AI communication.
 
-- Organized using Laravel MVC pattern.
-- Clear separation between Models, Controllers, and Views.
-- Business logic separated from presentation layer.
-- Maintainable and scalable project structure.
+## Architecture & Technical Implementation
 
-### Service Layer
+The application follows Laravel's MVC architecture and uses several Laravel features and software engineering practices:
 
-- Dedicated service for AI integration.
-- Business logic isolated from controllers.
-- Improved code readability and maintainability.
-
-### Dependency Injection
-
-- Service injection through Laravel container.
-- Loose coupling between application components.
-- Improved maintainability and scalability.
-- Cleaner controller implementation.
-
----
-
-## Authentication & Authorization
-
-### Session Authentication
-
-Used for the Admin Dashboard.
-
-- Secure login system for administrators.
-- Laravel session management.
-- Protected admin routes.
-- Session-based authentication workflow.
-
-### Token Authentication
-
-Used for API users through Laravel Sanctum.
-
-- API token generation.
-- Secure authenticated requests.
-- User logout and token revocation.
-- Stateless authentication for frontend and mobile applications.
-
-### Role Based Access Control
-
-- Admin role management.
-- User role management.
-- Middleware-based authorization.
-- Protected resources based on user permissions.
-
----
-
-## REST API Development
-
-### API Design
-
-- RESTful endpoint structure.
-- Resource-oriented routes.
-- Proper HTTP methods usage.
-- Consistent API responses.
-
-### API Resources
-
-Used to standardize API output.
-
-- User Resource.
-- Movie Resource.
-- Booking Resource.
-- Showtime Resource.
-- Seat Resource.
-
-Benefits:
-
-- Clean JSON responses.
-- Controlled data exposure.
-- Consistent response formatting.
-
----
-
-## Request Validation
-
-### Form Request Validation
-
-Dedicated Request classes used for validation.
-
-Examples:
-
-- Login Request.
-- Register Request.
-- Booking Request.
-- Movie Request.
-- Hall Request.
-- Showtime Request.
-- AI Request.
-
-Benefits:
-
-- Clean controllers.
-- Centralized validation logic.
-- Improved security and maintainability.
-
----
+- **MVC Architecture:** Separation of application logic, data handling, and presentation.
+- **Service Layer:** Isolates AI integration logic from controllers.
+- **Dependency Injection:** Uses Laravel's service container.
+- **Form Request Validation:** Centralizes request validation.
+- **API Resources:** Structures API responses.
+- **Middleware:** Handles authentication, authorization, and access control.
+- **Eloquent ORM:** Manages database operations and model relationships.
+- **Database Migrations:** Maintains and versions the database schema.
 
 ## Database Design
 
-### Relational Database Modeling
-
-Designed using relational database principles.
-
-Entities include:
+The database is designed around the main cinema operations and includes entities such as:
 
 - Users
 - Movies
+- Genres
 - Halls
 - Showtimes
 - Bookings
 - Seats
-- Genres
 - Ticket Prices
 
-### Database Relationships
-
-Implemented using Eloquent ORM.
-
-Examples:
-
-- One To Many Relationships.
-- Many To Many Relationships.
-- Foreign Key Constraints.
-- Data Integrity Management.
-
-### Database Migrations
-
-- Version controlled schema management.
-- Reproducible database structure.
-- Easy deployment process.
-
----
-
-## Eloquent ORM
-
-### Data Retrieval
-
-- find()
-- where()
-- first()
-- get()
-- eager loading
-
-### Data Manipulation
-
-- create()
-- update()
-- delete()
-
-### Query Optimization
-
-- Relationship loading.
-- Cleaner database interactions.
-- Reduced query complexity.
-
----
-
-## Routing
-
-- Resource routes.
-- API routes.
-- Route groups.
-- Middleware-protected routes.
-- Organized route structure.
-
----
-
-## Admin Dashboard
-
-### Movie Management
-
-- Add movies.
-- Edit movies.
-- Delete movies.
-- View movies.
-
-### Hall Management
-
-- Create halls.
-- Update hall information.
-- Remove halls.
-
-### Showtime Management
-
-- Create showtimes.
-- Edit showtimes.
-- Delete showtimes.
-
-### Booking Management
-
-- View bookings.
-- Manage booking records.
-
----
-
-## User Features
-
-### Movie Browsing
-
-- View available movies.
-- View movie details.
-- Explore cinema content.
-
-### Watch List Management
-
-- Add movies to personal list.
-- Remove movies from watch list.
-- View saved movies.
-
-### Booking System
-
-- Select showtime.
-- Choose seats.
-- Create booking.
-- Confirm reservation.
-- Cancel booking.
-
----
-
-## Middleware Implementation
-
-Custom middleware used for route protection.
-
-Responsibilities:
-
-- Authentication checks.
-- Role verification.
-- Access control enforcement.
-- Route security.
-
----
-
-## AI Integration
-
-### Gemini Integration
-
-Implemented through a dedicated service layer.
-
-Features:
-
-- Movie recommendations.
-- AI-powered movie suggestions.
-- Movie-related chat functionality.
-
-Skills Demonstrated:
-
-- Third-party API integration.
-- Service abstraction.
-- External HTTP communication.
-- Structured AI response handling.
-
----
-
-## File Handling
-
-### Media Uploads
-
-- Movie image uploads.
-- File validation.
-- Secure file storage.
-
----
-
-## Security Practices
-
-### Authentication Security
-
-- Password hashing.
-- Protected routes.
-- Sanctum token security.
-- Session security.
-
-### Input Validation
-
-- Server-side validation.
-- Request sanitization.
-- Controlled user input.
-
-### Authorization
-
-- Role-based access control.
-- Protected administrative operations.
-
----
-
-## Skills Demonstrated
-
-- Laravel Framework Development
-- RESTful API Development
-- MVC Architecture
-- Service Layer Pattern
-- Authentication & Authorization
-- Laravel Sanctum
-- Session-Based Authentication
-- Role Based Access Control (RBAC)
-- Middleware Development
-- Form Request Validation
-- API Resources
-- Eloquent ORM
-- Database Design & Relationships
-- Database Migrations
-- File Upload Management
-- AI API Integration
-- Dependency Injection
-- Route Management
-- CRUD Operations
-- JSON API Responses
-- MySQL Database Management
-- Software Engineering Best Practices
-
----
-
-## Installation Guide
+The application uses:
+- One-to-Many relationships.
+- Many-to-Many relationships.
+- Foreign key constraints.
+- Eloquent relationships and eager loading.
+
+### Entity Relationship Diagram
+
+> Add the project's ERD here.
+
+<!-- Replace the placeholder below with your ERD image when available. -->
+<!-- ![FILMAX Database ERD](docs/erd.png) -->
+
+## Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Backend | PHP 8.3+, Laravel 13 |
+| Database | MySQL |
+| Authentication | Laravel Sanctum, Session Authentication |
+| ORM | Eloquent ORM |
+| Frontend | Blade, HTML, CSS, JavaScript |
+| AI Integration | Google Gemini API |
+| Development Tools | Composer, Git, Postman |
+
+## Installation & Setup
 
 ### Prerequisites
 
-- PHP 8.3 or later
+Make sure you have the following installed:
+
+- PHP 8.3 or higher
 - Composer
 - MySQL
+- Node.js and npm
 - Git
 
-### Clone Repository
+### 1. Clone the Repository
 
 ```bash
-git clone <https://github.com/Mohamed-Ali-Developer/CinemaProject>
-cd cinema-project
+git clone https://github.com/Mohamed-Ali-Developer/CinemaProject.git
+cd CinemaProject
 ```
 
-### Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 composer install
+npm install
 ```
 
-### Environment Configuration
-
-Create a copy of the environment file:
+### 3. Configure Environment
 
 ```bash
 cp .env.example .env
+php artisan key:generate
 ```
 
-Update database credentials inside the ".env" file.
+Update your `.env` file with your database credentials:
 
-### Generate Application Key
-
-```bash
-php artisan key\:generate
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cinema_project
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
-### Run Database Migrations
+Add your Google Gemini API key using the environment variable expected by the project's AI configuration.
+
+### 4. Run Database Migrations
 
 ```bash
 php artisan migrate
 ```
 
-### Start Development Server
+### 5. Build Frontend Assets
+
+```bash
+npm run build
+```
+
+### 6. Start the Development Server
 
 ```bash
 php artisan serve
 ```
 
-Application will be available at:
+The application will be available at:
 
+```text
 http://127.0.0.1:8000
+```
 
----
+## Project Structure
 
-## Software Engineering Practices
+The application follows Laravel's standard project structure, with additional organization for application services, requests, resources, and middleware.
 
-- Clean MVC Structure
-- Separation of Concerns
-- Reusable Components
-- Service-Oriented Design
-- Dependency Injection
-- Centralized Validation
-- Consistent API Response Structure
-- Maintainable Project Architecture
-- Scalable Code Organization
+```text
+app/
+├── Http/
+│   ├── Controllers/
+│   ├── Middleware/
+│   ├── Requests/
+│   └── Resources/
+├── Models/
+└── Services/
 
----
+database/
+└── migrations/
 
-## Technologies Used
+resources/
+└── views/
 
-### Backend
+routes/
+├── web.php
+└── api.php
+```
 
-- PHP 8.3
-- Laravel 13
 
-### Authentication
+## Future Improvements
 
-- Laravel Sanctum
-- Session Authentication
+- Add automated feature and unit tests.
+- Add database seeders and sample data.
+- Document API endpoints and request/response examples.
+- Improve database query performance.
+- Add more comprehensive application monitoring.
 
-### Database
+## License
 
-- MySQL
-- Eloquent ORM
-- Database Migrations
-
-### API Development
-
-- REST API
-- JSON Resources
-
-### Frontend
-
-- Blade Templates
-
-### AI Integration
-
-- Gemini API
-
-### Development Concepts
-
-- MVC Architecture
-- Service Layer Pattern
-- Dependency Injection
-- Authentication & Authorization
-- Role Based Access Control
-- Middleware
-- Form Request Validation
-- Database Relationships
-- RESTful API Design
-- Secure File Handling
-
-## Githup Link
-https://github.com/Mohamed-Ali-Developer/CinemaProject.git
+This project is developed for learning and demonstration purposes.
